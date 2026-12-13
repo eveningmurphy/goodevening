@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include 'header.html' %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7fc">
+    <title>scrapbook - goodevening</title>
+
+    <!-- FlipBook.js CDN -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/flipbook-js@1.1.1/dist/flipbook.min.css">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/scrapbook.css') }}">
+
+    <!-- Load the library before the page initialiser. -->
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/flipbook-js@1.1.1/dist/flipbook.umd.min.js"></script>
+    <script defer
+            src="{{ url_for('static', filename='js/scrapbook.js') }}"></script>
+</head>
+<body class="scrapbook-body">
+
+<div class="background-image" aria-hidden="true"></div>
+
+<div class="page-container flipbook-page-container">
+
+    {% include 'navbar.html' %}
+
+    <main class="main-content flipbook-main-content">
+        <section class="flipbook-window" aria-labelledby="scrapbook-title">
+
+            <div class="flipbook-window-heading">
+                <span class="window-heading-decoration" aria-hidden="true">✦</span>
+                <span>goodevening.exe&nbsp; / &nbsp;personal archive</span>
+                <span class="window-heading-decoration" aria-hidden="true">♡</span>
+            </div>
+
+            <div class="flipbook-layout">
+
+                <!-- LEFT: independently scrolling photo index -->
+                <aside class="scrapbook-tab scrapbook-tab-left"
+                       aria-label="Scrapbook photo index">
+                    <div class="tab-floating-sticker" aria-hidden="true">♡</div>
+
+                    <section class="scrapbook-tab-card index-paper">
+                        <p class="tab-kicker">contents / 001</p>
+                        <h2>gallery index</h2>
+                        <p class="tab-intro">...</p>
+
+                        {% if images %}
+                            <nav class="scrapbook-index" aria-label="Jump to a scrapbook photo">
+                                {% for image in images %}
+                                    <button class="scrapbook-index-button"
+                                            type="button"
+                                            data-page-index="{{ loop.index }}"
+                                            aria-label="Open photo {{ loop.index }}: {{ image.caption }}">
+                                        <span class="index-number">{{ "%02d"|format(loop.index) }}</span>
+                                        <span class="index-caption">{{ image.caption }}</span>
+                                        <span class="index-arrow" aria-hidden="true">↗</span>
+                                    </button>
+                                {% endfor %}
+                            </nav>
+                        {% else %}
+                            <p class="tab-empty">
+                                no memories yet...♡
+                            </p>
+                        {% endif %}
+                    </section>
+
+                    <section class="scrapbook-tab-card loose-note note-pink">
+                        <span class="note-sparkle" aria-hidden="true">✧</span>
+                        <h3>built with love</h3>
+                        <p>interested in my work? reach out through the <a href="{{ url_for('links') }}">links</a> page</p>
+                    </section>
+                </aside>
+
+
+                <!-- CENTRE: the book stays inside this framed window -->
+                <section class="scrapbook-book-panel" aria-label="Interactive scrapbook">
+                    <span class="book-panel-sticker sticker-star" aria-hidden="true">★</span>
+                    <span class="book-panel-sticker sticker-bow" aria-hidden="true">୨୧</span>
+
+                    <div class="book-panel-heading">
+                        <div class="book-heading-copy">
+                            <p class="tab-kicker">art portfolio</p>
+                            <h1 id="scrapbook-title">༺୨♡︎୧༺ scrapbook ༺୨♡︎୧༺</h1>
+                            <p class="book-subtitle">...</p>
+                        </div>
+                        <div class="book-photo-count" aria-label="Number of photographs">
+                            <strong>{{ image_count }}</strong>
+                            <span>{% if image_count == 1 %}photo{% else %}photos{% endif %}</span>
+                        </div>
+                    </div>
+
+                    {% if images %}
+                        <div class="book-toolbar">
+                            <span class="book-toolbar-note">✧ turn the page with a click ✧<span>
+                            <!--div class="book-controls" aria-label="Book controls">
+                                <button class="book-button" id="previous-page" type="button"
+                                        aria-label="Previous page">← prev</button>
+                                <button class="book-button book-button-primary" id="next-page"
+                                        type="button" aria-label="Next page">next →</button>
+                            </div-->
+                        </div>
+
+                        <div class="book-stage-wrap">
+                            <div class="book-stage" id="book-stage">
+                                <div class="c-flipbook" id="scrapbook-book">
+
+                                    <!-- Front cover -->
+                                    <div class="c-flipbook__page scrapbook-page scrapbook-cover">
+                                        <div class="cover-inner">
+                                            <span class="cover-small-title">portfolio collection</span>
+                                            <span class="cover-heart" aria-hidden="true">♡</span>
+                                            <span class="cover-title">the<br>scrapbook</span>
+                                            <span class="cover-subtitle">collected and built over my life</span>
+                                            <span class="cover-bottom-mark" aria-hidden="true">✧ ✦ ✧</span>
+                                            <span class="cover-sticker" aria-hidden="true">GOOD<br>VIBES</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Jinja creates one same-sized book page per image. -->
+                                    {% for image in images %}
+                                        <div class="c-flipbook__page scrapbook-page scrapbook-photo-page">
+                                            <article class="scrapbook-page-inner">
+                                                <span class="page-tape page-tape-top" aria-hidden="true"></span>
+                                                <span class="page-side-doodle" aria-hidden="true">✿</span>
+                                                <figure class="scrapbook-photo-figure">
+                                                    <div class="photo-mount">
+                                                        <img src="{{ image.url }}"
+                                                             alt="{{ image.alt }}"
+                                                             draggable="false"
+                                                             decoding="async">
+                                                    </div>
+                                                    <figcaption class="photo-caption">
+                                                        {{ image.caption }}
+                                                    </figcaption>
+                                                </figure>
+                                                <span class="page-number">{{ "%02d"|format(loop.index) }}</span>
+                                                <span class="page-doodle" aria-hidden="true">♡</span>
+                                            </article>
+                                        </div>
+                                    {% endfor %}
+
+                                    <!-- Back cover -->
+                                    <div class="c-flipbook__page scrapbook-page scrapbook-back-cover">
+                                        <div class="back-cover-inner">
+                                            <span aria-hidden="true">✿</span>
+                                            <p>the end<br><small>for now...</small></p>
+                                            <span aria-hidden="true">♡</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="book-status" id="flipbook-status" aria-live="polite">
+                            use the buttons, photo index or arrow keys to browse
+                        </p>
+                    {% else %}
+                        <div class="scrapbook-empty-state">
+                            <span class="empty-heart" aria-hidden="true">♡</span>
+                            <h2>this scrapbook is waiting for its first entry...</h2>
+                        </div>
+                    {% endif %}
+                </section>
+
+
+                <!-- RIGHT: independently scrolling archive notes -->
+                <!--aside class="scrapbook-tab scrapbook-tab-right" aria-label="Scrapbook notes">
+                    <div class="tab-floating-sticker sticker-cd" aria-hidden="true">✧</div>
+
+                    <section class="scrapbook-tab-card archive-paper">
+                        <p class="tab-kicker">field notes / 002</p>
+                        <h2>the archive</h2>
+
+                        <div class="archive-stat">
+                            <span class="archive-stat-number">{{ image_count }}</span>
+                            <span class="archive-stat-label">moments<br>collected</span>
+                        </div>
+
+                        <p class="archive-copy">
+                            a tiny digital hoard of things worth keeping.
+                        </p>
+                        <hr class="tab-divider">
+                        <h3>add to the pile</h3>
+                        <p>Drop new images in:</p>
+                        <code class="folder-path">static/img/flipbook/</code>
+                        <p>They'll appear automatically, in filename order.</p>
+                    </section>
+
+                    <section class="scrapbook-tab-card loose-note note-blue">
+                        <p class="tab-kicker">note to self</p>
+                        <p class="handwritten-note">
+                            keep the blurry ones.<br>
+                            keep the accidental ones.<br>
+                            keep the ones that feel like being there again.
+                        </p>
+                        <span class="note-heart" aria-hidden="true">♥</span>
+                    </section>
+
+                    <section class="scrapbook-tab-card shortcut-paper">
+                        <p class="tab-kicker">navigation</p>
+                        <h3>little shortcuts</h3>
+                        <p><kbd>←</kbd> previous</p>
+                        <p><kbd>→</kbd> next</p>
+                        <p>or pick a picture from the index.</p>
+                    </section>
+                </aside-->
+
+            </div>
+
+            <footer class="flipbook-window-footer">
+                <span>made of memories &amp; paper-thin moments</span>
+                <span aria-hidden="true">♡　✧　♡</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<noscript>
+    <p class="flipbook-noscript">Please enable JavaScript to use the page-turning scrapbook.</p>
+</noscript>
+
+</body>
+</html>

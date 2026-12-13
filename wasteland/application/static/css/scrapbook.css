@@ -1,0 +1,598 @@
+/* ------------------------------------------------------------
+   GOODEVENING / Y2K SCRAPBOOK
+   A playful desktop-like layout that stays below the site navbar.
+   Desktop: fixed-height scrapbook window with independently
+   scrolling side tabs. Small screens: natural document scrolling.
+   ------------------------------------------------------------ */
+
+:root {
+    --y2k-pink: #ff8dca;
+    --y2k-hot: #ff00a8;
+    --y2k-blush: #ffe1f1;
+    --y2k-lilac: #c9a5ff;
+    --y2k-purple: #561052;
+    --y2k-cyan: #00eaf5;
+    --y2k-lime: #d9ff55;
+    --y2k-paper: #fff9fc;
+    --y2k-ink: #271327;
+    --y2k-shadow: #251021;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
+
+/* Do not create a stacking layer over the site's navbar. Keep its
+   normal document position and allow the main content to follow it. */
+.page-container.flipbook-page-container {
+    width: min(1480px, calc(100% - 24px));
+    max-width: none;
+    margin: 0 auto;
+}
+.main-content.flipbook-main-content {
+    display: block;
+    clear: both;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0 16px;
+    position: static;
+}
+
+/* Main window: deliberately bounded by the viewport, not full-screen.
+   The 155px allowance leaves room for navbar, top spacing and page footer. */
+.flipbook-window {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    height: clamp(320px, calc(100svh - 155px), 660px);
+    max-width: 1460px;
+    margin: 7px auto 14px;
+    padding: 11px clamp(11px, 1.4vw, 19px) 8px;
+    overflow: hidden;
+    border: 5px ridge #ff9ed2;
+    border-radius: 23px 7px 19px 9px;
+    background-color: var(--y2k-paper);
+    background-image:
+        radial-gradient(circle, rgba(255, 0, 168, .10) 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(0, 220, 255, .08) 1px, transparent 1.6px),
+        url("../img/scrapbook/crumpled-paper-1.jpg"),
+        linear-gradient(125deg, #fffaff 0%, #ffeaf6 46%, #f6eeff 100%);
+    background-size: 13px 13px, 19px 19px, auto, cover;
+    background-position: 0 0, 6px 8px, center, center;
+    box-shadow:
+        7px 8px 0 var(--y2k-shadow),
+        0 0 0 3px rgba(255,255,255,.75),
+        0 0 22px rgba(255, 0, 168, .25),
+        0 0 38px rgba(0, 245, 255, .12);
+}
+.flipbook-window::before,
+.flipbook-window::after {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    line-height: 1;
+    text-shadow: 0 0 7px currentColor, 2px 2px 0 white;
+}
+.flipbook-window::before {
+    content: "✦";
+    top: 8px;
+    left: 10px;
+    color: var(--y2k-hot);
+    font-size: 24px;
+    transform: rotate(-16deg);
+}
+.flipbook-window::after {
+    content: "♡";
+    right: 12px;
+    bottom: 7px;
+    color: #a55dff;
+    font-size: 27px;
+    transform: rotate(13deg);
+}
+
+.flipbook-window-heading {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto 10px;
+    padding: 5px 15px 4px;
+    border: 2px dashed #ef70bd;
+    border-radius: 50% 45% 48% 42%;
+    color: #6c276b;
+    background: linear-gradient(100deg, #fff 0%, #ffe1f2 48%, #e9fbff 100%);
+    box-shadow: 3px 4px 0 rgba(67, 24, 64, .68), 0 0 10px rgba(255, 0, 168, .20);
+    font: 700 9px/1.25 "Courier New", monospace;
+    letter-spacing: .13em;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(-.7deg);
+}
+.window-heading-decoration { color: var(--y2k-hot); font-size: 16px; text-shadow: 0 0 8px #ff8bd2; }
+
+/* Three-column desktop scaffold. The centre gets most of the width. */
+.flipbook-layout {
+    display: grid;
+    grid-template-columns: minmax(145px, .73fr) minmax(0, 2.7fr) minmax(145px, .77fr);
+    align-items: stretch;
+    gap: clamp(8px, 1.15vw, 16px);
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+/* Side tabs scroll inside the window, rather than extending the page. */
+.scrapbook-tab {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 9px 7px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #e65eb5 rgba(255, 237, 248, .5);
+}
+.scrapbook-tab-left {
+    border: 2px dotted #f17bc2;
+    border-radius: 8px 20px 9px 17px;
+    background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,216,239,.68));
+    box-shadow: 4px 5px 0 rgba(71, 26, 67, .58), 0 0 12px rgba(255, 0, 168, .12);
+    transform: rotate(-.45deg) translateY(3px);
+}
+.scrapbook-tab-right {
+    border: 2px dashed #9eeaf0;
+    border-radius: 19px 8px 17px 9px;
+    background: linear-gradient(155deg, rgba(255,255,255,.76), rgba(219,250,255,.64));
+    box-shadow: -3px 5px 0 rgba(49, 29, 75, .58), 0 0 12px rgba(0, 210, 255, .14);
+    transform: rotate(.55deg) translateY(-2px);
+}
+.scrapbook-tab::-webkit-scrollbar { width: 7px; }
+.scrapbook-tab::-webkit-scrollbar-track { background: rgba(255,255,255,.4); }
+.scrapbook-tab::-webkit-scrollbar-thumb {
+    border: 1px solid white;
+    border-radius: 20px;
+    background: linear-gradient(#ff8bc9, #b58aff 55%, #55e9f1);
+}
+
+/* Loose paper scraps instead of a grid of identical UI cards. */
+.scrapbook-tab-card {
+    position: relative;
+    margin: 5px 1px 17px;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 0;
+    color: var(--y2k-ink);
+    background: rgba(255,255,255,.42);
+    box-shadow: none;
+}
+.scrapbook-tab-card::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 27%;
+    width: 45px;
+    height: 12px;
+    background: rgba(255, 119, 191, .48);
+    box-shadow: 0 1px 2px rgba(40, 15, 35, .12);
+    transform: rotate(-4deg);
+}
+.scrapbook-tab-right .scrapbook-tab-card::before {
+    left: auto;
+    right: 22%;
+    background: rgba(87, 232, 241, .5);
+    transform: rotate(3deg);
+}
+.scrapbook-tab-card:nth-child(even) {
+    margin-left: 7px;
+    margin-right: -2px;
+    background: rgba(255, 236, 247, .54);
+    transform: rotate(.7deg);
+}
+.scrapbook-tab-right .scrapbook-tab-card:nth-child(even) {
+    background: rgba(226, 250, 255, .6);
+    transform: rotate(-.7deg);
+}
+.tab-kicker {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 3px 6px;
+    border: 1px solid rgba(255, 0, 168, .4);
+    border-radius: 3px 9px 3px 7px;
+    color: #a22d80;
+    background: #fff0f8;
+    font: 700 8px/1.3 "Courier New", monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    transform: rotate(-1.2deg);
+}
+.scrapbook-tab-card h2 {
+    margin: 2px 0 7px;
+    color: var(--y2k-purple);
+    font: 700 clamp(17px, 1.5vw, 21px)/1.05 monospace;
+    text-shadow: 1px 1px 0 white, 2px 2px 0 rgba(255, 126, 198, .5);
+}
+.scrapbook-tab-card h3 {
+    margin: 10px 0 5px;
+    color: #9c287c;
+    font: 700 14px/1.2 monospace;
+    text-shadow: 1px 1px white;
+}
+.scrapbook-tab-card p { color: #654d66; font-size: 11px; line-height: 1.48; }
+.tab-intro { margin: 0 0 10px; }
+.tab-floating-sticker {
+    position: sticky;
+    z-index: 3;
+    top: 4px;
+    float: right;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: -2px -1px 0 3px;
+    border: 2px dotted #ff4cb4;
+    border-radius: 44% 56% 48% 52%;
+    color: #f32aa4;
+    background: radial-gradient(circle at 30% 25%, white, #ffd1eb 68%, #ff8aca);
+    box-shadow: 2px 3px 0 rgba(80, 25, 73, .35), 0 0 10px rgba(255, 0, 168, .28);
+    font-size: 20px;
+    transform: rotate(-12deg);
+}
+.sticker-cd {
+    border: 2px solid rgba(255,255,255,.9);
+    color: #118d9d;
+    background: conic-gradient(#ffe2f3, #fff, #c3faff, #d8c5ff, #ffe2f3);
+}
+
+/* Photo index: mismatched tiny labels, not uniform menu tiles. */
+.scrapbook-index { display: grid; gap: 6px; }
+.scrapbook-index-button {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 12px;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 29px;
+    padding: 5px 6px;
+    border: 1px solid #ef9dce;
+    border-left: 4px solid #ff69b9;
+    border-radius: 2px 9px 4px 7px;
+    color: #58224f;
+    background: linear-gradient(100deg, #fff 0%, #ffeaf5 65%, #f5eaff 100%);
+    box-shadow: 2px 2px 0 rgba(83, 34, 77, .22);
+    cursor: pointer;
+    text-align: left;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.scrapbook-index-button:nth-child(odd) { transform: rotate(-.8deg); }
+.scrapbook-index-button:nth-child(even) { transform: rotate(.65deg) translateX(2px); }
+.scrapbook-index-button:hover {
+    z-index: 2;
+    filter: saturate(1.25);
+    transform: translateX(4px) rotate(-1.4deg) scale(1.02);
+    box-shadow: 3px 3px 0 rgba(83, 34, 77, .3), 0 0 9px rgba(255, 0, 168, .2);
+}
+.scrapbook-index-button:focus-visible,
+.book-button:focus-visible { outline: 3px solid rgba(0, 195, 220, .9); outline-offset: 3px; }
+.index-number {
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(145deg, #ff5db5, #a852c7);
+    box-shadow: 1px 2px 0 rgba(60, 18, 64, .3);
+    font: 700 9px "Courier New", monospace;
+}
+.index-caption { overflow: hidden; font: 10px monospace; text-overflow: ellipsis; white-space: nowrap; }
+.index-arrow { color: #af3a94; font-size: 12px; }
+.tab-empty { padding: 8px; border: 1px dashed #e7a1cb; color: #815474; background: rgba(255,255,255,.55); }
+.loose-note { padding: 10px 12px; }
+.note-pink { background: rgba(255, 221, 240, .62); transform: rotate(1.1deg); }
+.note-blue { background: rgba(221, 249, 255, .7); transform: rotate(-1deg); }
+.note-sparkle { float: right; color: #eb51b2; font-size: 22px; text-shadow: 0 0 8px white; }
+
+/* The centre is a flexible column; the book stage gets only the space left
+   after title, controls and status. It cannot push the navbar off-screen. */
+.scrapbook-book-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 7px clamp(7px, 1vw, 13px) 3px;
+    overflow: hidden;
+    background: rgba(255, 250, 253, .4);
+}
+.book-panel-sticker {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    text-shadow: 1px 2px white, 0 0 9px currentColor;
+}
+.sticker-star { top: -2px; left: 4%; color: #ff35b4; font-size: 24px; transform: rotate(-15deg); }
+.sticker-bow { top: 33px; right: 1%; color: #9a69ed; font-size: 24px; transform: rotate(12deg); }
+.book-panel-heading {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 7px;
+    text-align: center;
+}
+.book-heading-copy { min-width: 0; flex: 1; }
+.book-panel-heading .tab-kicker { margin-bottom: 3px; }
+.book-panel-heading h1 {
+    margin: 0;
+    color: #64165b;
+    font: 700 clamp(19px, 2.2vw, 29px)/1.12 "Comic Sans MS", "Trebuchet MS", cursive;
+    text-shadow: 1px 1px white, 2px 2px #ff8ac8, 4px 4px 0 rgba(114, 44, 129, .12);
+}
+.book-subtitle { margin: 3px 0 0; color: #94638a; font: italic 11px Georgia, serif; }
+.book-photo-count {
+    flex: 0 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2px dashed #fff;
+    border-radius: 44% 56% 52% 48%;
+    outline: 2px solid #f27ebf;
+    color: #6b2366;
+    background: radial-gradient(circle at 32% 24%, #fff, #ffc8e7 72%, #e3cbff);
+    box-shadow: 2px 3px 0 rgba(70, 24, 67, .42), 0 0 10px rgba(255, 0, 168, .18);
+    line-height: 1;
+    transform: rotate(7deg);
+}
+.book-photo-count strong { font: 700 17px "Courier New", monospace; }
+.book-photo-count span { margin-top: 3px; font-size: 8px; }
+
+.book-toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 auto 5px;
+    width: 100%;
+}
+.book-toolbar-note {
+    padding: 3px 8px;
+    border: 1px dashed #ee8ac5;
+    border-radius: 50% 45% 48% 43%;
+    color: #a03b87;
+    background: rgba(255,255,255,.65);
+    font: 10px monospace;
+    transform: rotate(-1.5deg);
+}
+.book-controls { display: flex; align-items: center; gap: 6px; }
+.book-button {
+    min-height: 29px;
+    padding: 5px 10px;
+    border: 2px outset #ff9dce;
+    border-radius: 4px 11px 5px 9px;
+    color: #632358;
+    background: linear-gradient(180deg, #fff, #ffd8ed 55%, #f7b8df);
+    box-shadow: 2px 2px 0 rgba(66, 27, 66, .4), inset 0 1px 0 white;
+    font: 10px monospace;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+}
+.book-button:hover { transform: translateY(-1px) rotate(-1deg); filter: saturate(1.2); }
+.book-button-primary {
+    border-color: #b86ae0;
+    color: white;
+    background: linear-gradient(180deg, #ef83c6, #bf54b5 58%, #8c51ba);
+    text-shadow: 0 1px 2px rgba(50, 10, 50, .5);
+}
+
+/* Fixed-ratio spread. Its height is limited by the remaining centre-panel
+   space; width follows the 1.58:1 spread ratio. */
+.book-stage-wrap {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 0;
+}
+.book-stage {
+    position: relative;
+    flex: 0 1 auto;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1.58 / 1;
+    padding: clamp(7px, .9vw, 12px);
+    border: 4px ridge #f28fc7;
+    border-radius: 9px 16px 8px 13px;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.96), rgba(255,218,240,.84) 72%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 3px, rgba(198,127,183,.08) 3px 6px);
+    box-shadow:
+        4px 5px 0 rgba(50, 21, 49, .62),
+        0 0 0 3px rgba(255,255,255,.8),
+        0 0 17px rgba(255, 0, 168, .23),
+        0 0 24px rgba(0, 230, 255, .12),
+        inset 0 0 15px rgba(121, 47, 102, .14);
+}
+.book-stage::before,
+.book-stage::after { position: absolute; z-index: 4; pointer-events: none; color: #fc39ae; text-shadow: 0 0 7px #fff, 0 0 11px #ff8acb; }
+.book-stage::before { content: "✧"; top: -15px; left: 12%; font-size: 23px; transform: rotate(-16deg); }
+.book-stage::after { content: "★"; right: 8%; bottom: -13px; color: #a66af1; font-size: 20px; transform: rotate(13deg); }
+#scrapbook-book.c-flipbook { width: 100%; height: 100%; margin: 0 auto; }
+#scrapbook-book .scrapbook-page { overflow: hidden; border: 1px solid #e6c8db; background: #fffdfd; }
+
+/* Same square photo mount on every page; object-fit avoids cropping. */
+.scrapbook-page-inner {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(8px, 1.25vw, 16px);
+    background:
+        radial-gradient(circle at 12% 15%, rgba(255, 203, 231, .22), transparent 30%),
+        radial-gradient(circle at 90% 83%, rgba(208, 195, 255, .18), transparent 28%),
+        repeating-linear-gradient(0deg, rgba(111, 78, 101, .025) 0 1px, transparent 1px 5px),
+        #fffdfc;
+}
+.scrapbook-photo-figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+}
+.photo-mount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 360px);
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    padding: clamp(5px, .8vw, 9px);
+    overflow: hidden;
+    border: 1px solid #e9d3e1;
+    background:
+        linear-gradient(45deg, rgba(219, 201, 216, .24) 25%, transparent 25%, transparent 75%, rgba(219, 201, 216, .24) 75%),
+        #fff;
+    background-size: 13px 13px;
+    box-shadow: 2px 4px 0 rgba(62, 35, 53, .15), 0 0 0 3px #fff, 0 0 0 4px #edc4dd, 0 5px 11px rgba(62, 35, 53, .13);
+}
+.scrapbook-photo-page:nth-child(odd) .photo-mount { transform: rotate(-.9deg); }
+.scrapbook-photo-page:nth-child(even) .photo-mount { transform: rotate(.7deg); }
+.photo-mount img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.photo-caption { width: 100%; overflow: hidden; color: #795c75; font: italic clamp(9px, 1vw, 12px)/1.25 monospace; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.page-tape { position: absolute; z-index: 2; top: 6px; left: 50%; width: 43px; height: 12px; background: rgba(255, 151, 207, .52); box-shadow: 0 1px 2px rgba(70, 40, 60, .12); transform: translateX(-50%) rotate(-4deg); }
+.page-number { position: absolute; right: 10px; bottom: 6px; color: #b58ba5; font: 8px "Courier New", monospace; }
+.page-doodle { position: absolute; bottom: 5px; left: 10px; color: #ef93c4; font-size: 12px; }
+.page-side-doodle { position: absolute; top: 13px; right: 10px; color: #ae72cf; font-size: 13px; transform: rotate(13deg); }
+
+/* Y2K glossy cover and back cover. */
+.scrapbook-cover {
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 1.7vw, 20px);
+    background:
+        radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.95), transparent 34%),
+        radial-gradient(ellipse at 90% 85%, rgba(0,245,255,.28), transparent 40%),
+        repeating-linear-gradient(125deg, rgba(255,255,255,.13) 0 5px, transparent 5px 12px),
+        linear-gradient(145deg, #ffb5dc 0%, #e48add 43%, #a48be8 78%, #74e8ef 100%) !important;
+    text-align: center;
+}
+.cover-inner { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 10px; border: 2px dashed rgba(255,255,255,.9); outline: 1px solid rgba(92, 29, 94, .45); outline-offset: 4px; color: #64165b; text-shadow: 1px 1px 0 rgba(255,255,255,.65); }
+.cover-small-title { padding: 4px 8px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.3); font: 8px "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.cover-heart { margin: 7px 0 2px; color: #fff; font-size: clamp(21px, 2.6vw, 34px); text-shadow: 0 0 9px #ff00a8; }
+.cover-title { color: #fff; font: 700 clamp(24px, 3.5vw, 42px)/.98 "Comic Sans MS", "Trebuchet MS", cursive; text-shadow: 2px 2px 0 #a33391, 4px 5px 0 rgba(69, 29, 86, .35), 0 0 13px #fff; }
+.cover-subtitle { margin-top: 10px; color: #67265f; font: italic clamp(8px, .9vw, 11px) Georgia, serif; }
+.cover-bottom-mark { margin-top: 15px; color: white; font-size: 16px; letter-spacing: .2em; text-shadow: 0 0 8px #ff00a8; }
+.cover-sticker { position: absolute; right: 4px; bottom: 5px; display: grid; place-items: center; width: 43px; height: 43px; border: 2px solid white; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #ff54b6, #8b5add); box-shadow: 2px 3px 0 rgba(60, 20, 65, .35); font: 700 8px/1.1 "Courier New", monospace; transform: rotate(12deg); }
+.scrapbook-back-cover { display: grid; place-items: center; background: linear-gradient(145deg, #f7b8df, #c99be9 55%, #8feaf1) !important; text-align: center; }
+.back-cover-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #762768; font-size: clamp(20px, 2.8vw, 32px); text-shadow: 1px 1px white; }
+.back-cover-inner p { margin: 0; font: clamp(21px, 2.8vw, 31px)/1.2 "Comic Sans MS", "Trebuchet MS", cursive; }
+.back-cover-inner small { font: italic .48em Georgia, serif; }
+.book-status { flex: 0 0 auto; min-height: 14px; margin: 5px 0 0; color: #986e91; font: 9px "Courier New", monospace; text-align: center; }
+
+/* Empty state */
+.scrapbook-empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 18px 12px; border: 2px dashed #e6a5cb; border-radius: 45% 8px 40% 9px; background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,225,243,.85), rgba(226,247,255,.7)); box-shadow: 4px 5px 0 rgba(65, 25, 63, .35); text-align: center; }
+.empty-heart { color: #ec65b5; font-size: 35px; text-shadow: 0 0 10px #ffaddc; }
+.scrapbook-empty-state h2 { max-width: 390px; margin: 8px 0 5px; color: var(--y2k-purple); font: 700 17px/1.2 monospace; }
+.scrapbook-empty-state p { color: #765d70; font-size: 11px; line-height: 1.4; }
+.scrapbook-empty-state code, .folder-path { display: inline-block; padding: 4px 6px; border: 1px dashed #e7a1cb; border-radius: 5px; color: #6d2861; background: #fff0f8; font: 9px "Courier New", monospace; overflow-wrap: anywhere; }
+.empty-small { font: 9px "Courier New", monospace !important; letter-spacing: .06em; }
+
+/* Archive ephemera */
+.archive-stat { display: flex; align-items: center; gap: 9px; margin: 9px -2px; padding: 7px 9px; border: 1px dashed #ed91c6; border-radius: 3px 13px 4px 10px; background: linear-gradient(100deg, #fff, #ffe3f2 60%, #f0e3ff); box-shadow: 2px 3px 0 rgba(74, 30, 68, .22); transform: rotate(-.8deg); }
+.archive-stat-number { color: #b22d89; font: 700 27px "Courier New", monospace; text-shadow: 1px 1px white; }
+.archive-stat-label { color: #6b4b65; font-size: 10px; line-height: 1.2; }
+.archive-copy { font-style: italic; }
+.tab-divider { border: 0; border-top: 1px dashed #e5a0c8; margin: 10px 0; }
+.folder-path { margin: 2px 0 4px; }
+.handwritten-note { color: #79386b !important; font: italic 12px/1.7 "Comic Sans MS", "Trebuchet MS", cursive !important; transform: rotate(-.8deg); }
+.note-heart { display: block; color: #f15bad; font-size: 18px; text-align: right; text-shadow: 0 0 8px #ffaddc; }
+.scrapbook-tab-card kbd { display: inline-block; min-width: 20px; padding: 2px 5px; border: 1px outset #e9a2ca; border-radius: 4px; color: #642c5b; background: linear-gradient(#fff, #ffd9ed); box-shadow: 0 1px 0 #d9b3ca; font: 10px "Courier New", monospace; text-align: center; }
+
+.flipbook-window-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 3px 0; padding: 6px 9px 0; border-top: 1px dashed rgba(202, 110, 166, .65); color: #95678e; font: 8px "Courier New", monospace; letter-spacing: .05em; text-align: center; }
+.flipbook-noscript { margin: 12px; padding: 10px; border: 2px solid var(--y2k-pink); background: #fffafc; color: var(--y2k-purple); text-align: center; }
+
+/* At narrower widths the book gets its own row; the document can scroll. */
+@media (max-width: 1050px) {
+    .flipbook-window { height: auto; min-height: 0; display: block; overflow: visible; }
+    .flipbook-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: auto; }
+    .scrapbook-book-panel { grid-column: 1 / -1; grid-row: 1; min-height: 450px; }
+    .book-stage-wrap { min-height: 300px; }
+    .book-stage { height: min(390px, 48vw); max-width: 100%; }
+    .scrapbook-tab { height: 230px; max-height: 230px; }
+    .flipbook-window-footer { margin-top: 12px; }
+}
+
+@media (max-width: 640px) {
+    .page-container.flipbook-page-container { width: calc(100% - 14px); }
+    .main-content.flipbook-main-content { padding-top: 1px; }
+    .flipbook-window { margin-top: 5px; padding: 9px; border-width: 4px; border-radius: 17px 6px 15px 8px; }
+    .flipbook-window-heading { gap: 7px; margin-bottom: 10px; padding: 5px 10px; font-size: 8px; letter-spacing: .07em; }
+    .flipbook-layout { display: flex; flex-direction: column; gap: 9px; }
+    .scrapbook-book-panel { order: 0; min-height: 0; padding: 10px 5px 3px; overflow: visible; }
+    .book-panel-heading { gap: 5px; margin-bottom: 8px; }
+    .book-panel-heading h1 { font-size: clamp(16px, 5vw, 22px); }
+    .book-photo-count { flex-basis: 42px; width: 42px; height: 42px; }
+    .book-toolbar { align-items: center; }
+    .book-toolbar-note { font-size: 9px; }
+    .book-button { min-height: 28px; padding: 5px 8px; font-size: 9px; }
+    .book-stage-wrap { min-height: 0; padding: 7px 0; }
+    .book-stage { width: 100%; height: auto; aspect-ratio: 1.48 / 1; padding: 6px; }
+    #scrapbook-book.c-flipbook { width: 100%; height: 100%; }
+    .scrapbook-tab { height: auto; max-height: 190px; min-height: 0; padding: 7px 6px 9px; transform: none; }
+    .scrapbook-tab-left { order: 1; }
+    .scrapbook-tab-right { order: 2; }
+    .scrapbook-tab-card { padding: 10px; }
+    .flipbook-window-footer { flex-direction: column; margin-top: 9px; }
+}
+
+@media (max-height: 620px) and (min-width: 1051px) {
+    .flipbook-window { height: calc(100svh - 135px); }
+    .flipbook-window-heading { margin-bottom: 6px; }
+    .book-panel-heading { margin-bottom: 4px; }
+    .book-toolbar { margin-bottom: 2px; }
+    .book-status { margin-top: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrapbook-tab { scroll-behavior: auto; }
+    .scrapbook-index-button, .book-button { transition: none; }
+}
+
+/* Centre the single front cover.
+   FlipBook.js uses this class automatically. */
+#scrapbook-book.c-flipbook.at-front-cover {
+    left: -25%;
+}
+
+/* Centre the single back cover. */
+#scrapbook-book.c-flipbook.at-rear-cover {
+    left: 25%;
+}
