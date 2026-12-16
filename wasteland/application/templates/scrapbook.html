@@ -29,11 +29,11 @@
     <main class="main-content flipbook-main-content">
         <section class="flipbook-window" aria-labelledby="scrapbook-title">
 
-            <div class="flipbook-window-heading">
+            <!--div class="flipbook-window-heading">
                 <span class="window-heading-decoration" aria-hidden="true">✦</span>
                 <span>goodevening.exe&nbsp; / &nbsp;personal archive</span>
                 <span class="window-heading-decoration" aria-hidden="true">♡</span>
-            </div>
+            </div-->
 
             <div class="flipbook-layout">
 
@@ -43,17 +43,17 @@
                     <div class="tab-floating-sticker" aria-hidden="true">♡</div>
 
                     <section class="scrapbook-tab-card index-paper">
-                        <p class="tab-kicker">contents / 001</p>
-                        <h2>gallery index</h2>
-                        <p class="tab-intro">...</p>
+                        <p class="tab-kicker">GALLERY INDEX</p>
+                        <h2>WELCOME TO THE ARCHIVE</h2>
+                        <p class="tab-intro">choose an artwork to observe...</p>
 
                         {% if images %}
-                            <nav class="scrapbook-index" aria-label="Jump to a scrapbook photo">
+                            <nav class="scrapbook-index" aria-label="jump to a scrapbook photo">
                                 {% for image in images %}
                                     <button class="scrapbook-index-button"
                                             type="button"
-                                            data-page-index="{{ loop.index }}"
-                                            aria-label="Open photo {{ loop.index }}: {{ image.caption }}">
+                                            data-page-index="{{ loop.index + 1 }}"
+                                            aria-label="open artwork {{ loop.index + 1 }}: {{ image.caption }}">
                                         <span class="index-number">{{ "%02d"|format(loop.index) }}</span>
                                         <span class="index-caption">{{ image.caption }}</span>
                                         <span class="index-arrow" aria-hidden="true">↗</span>
@@ -62,12 +62,12 @@
                             </nav>
                         {% else %}
                             <p class="tab-empty">
-                                no memories yet...♡
+                                no artworks yet...♡
                             </p>
                         {% endif %}
                     </section>
 
-                    <section class="scrapbook-tab-card loose-note note-pink">
+                    <section class="scrapbook-tab-card loose-note note-white">
                         <span class="note-sparkle" aria-hidden="true">✧</span>
                         <h3>built with love</h3>
                         <p>interested in my work? reach out through the <a href="{{ url_for('links') }}">links</a> page</p>
@@ -82,19 +82,19 @@
 
                     <div class="book-panel-heading">
                         <div class="book-heading-copy">
-                            <p class="tab-kicker">art portfolio</p>
+                            <!--p class="tab-kicker">art portfolio</p-->
                             <h1 id="scrapbook-title">༺୨♡︎୧༺ scrapbook ༺୨♡︎୧༺</h1>
                             <p class="book-subtitle">...</p>
                         </div>
-                        <div class="book-photo-count" aria-label="Number of photographs">
+                        <!--div class="book-photo-count" aria-label="Number of photographs">
                             <strong>{{ image_count }}</strong>
                             <span>{% if image_count == 1 %}photo{% else %}photos{% endif %}</span>
-                        </div>
+                        </div-->
                     </div>
 
                     {% if images %}
                         <div class="book-toolbar">
-                            <span class="book-toolbar-note">✧ turn the page with a click ✧<span>
+                            <span class="book-toolbar-note">✧ best in landscape / on desktop ✧<span>
                             <!--div class="book-controls" aria-label="Book controls">
                                 <button class="book-button" id="previous-page" type="button"
                                         aria-label="Previous page">← prev</button>
@@ -110,12 +110,13 @@
                                     <!-- Front cover -->
                                     <div class="c-flipbook__page scrapbook-page scrapbook-cover">
                                         <div class="cover-inner">
-                                            <span class="cover-small-title">portfolio collection</span>
+                                            <div class="cover-title-img"><img src="{{ url_for('static', filename='img/cooltext/scrapbook/scrapbook-cover-title-2.png') }}"></div>
+                                            <!--span class="cover-small-title">portfolio collection</span>
                                             <span class="cover-heart" aria-hidden="true">♡</span>
                                             <span class="cover-title">the<br>scrapbook</span>
                                             <span class="cover-subtitle">collected and built over my life</span>
                                             <span class="cover-bottom-mark" aria-hidden="true">✧ ✦ ✧</span>
-                                            <span class="cover-sticker" aria-hidden="true">GOOD<br>VIBES</span>
+                                            <span class="cover-sticker" aria-hidden="true">GOOD<br>VIBES</span-->
                                         </div>
                                     </div>
 
@@ -210,10 +211,6 @@
 
             </div>
 
-            <footer class="flipbook-window-footer">
-                <span>made of memories &amp; paper-thin moments</span>
-                <span aria-hidden="true">♡　✧　♡</span>
-            </footer>
         </section>
     </main>
 </div>

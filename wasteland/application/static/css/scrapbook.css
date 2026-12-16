@@ -52,8 +52,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     margin: 7px auto 14px;
     padding: 11px clamp(11px, 1.4vw, 19px) 8px;
     overflow: hidden;
-    border: 5px ridge #ff9ed2;
-    border-radius: 23px 7px 19px 9px;
+    border: 5px ridge #12ff12;
     background-color: var(--y2k-paper);
     background-image:
         radial-gradient(circle, rgba(255, 0, 168, .10) 1px, transparent 1.6px),
@@ -117,14 +116,30 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 .window-heading-decoration { color: var(--y2k-hot); font-size: 16px; text-shadow: 0 0 8px #ff8bd2; }
 
 /* Three-column desktop scaffold. The centre gets most of the width. */
-.flipbook-layout {
-    display: grid;
-    grid-template-columns: minmax(145px, .73fr) minmax(0, 2.7fr) minmax(145px, .77fr);
-    align-items: stretch;
-    gap: clamp(8px, 1.15vw, 16px);
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
+@media (min-width: 688px){
+    .flipbook-layout {
+        display: grid;
+        grid-template-columns: minmax(145px, .73fr) minmax(0, 2.7fr) minmax(145px, .77fr);
+        align-items: stretch;
+        gap: clamp(8px, 1.15vw, 16px);
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 687px){
+    .scrapbook-tab.scrapbook-tab-left{
+        display: none;
+    }
+    .flipbook-layout {
+        display: grid;
+        grid-template-columns: minmax(145px, .73fr) minmax(0, 2.7fr) minmax(145px, .77fr);
+        align-items: stretch;
+        gap: clamp(8px, 1.15vw, 16px);
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+    }
 }
 
 /* Side tabs scroll inside the window, rather than extending the page. */
@@ -138,18 +153,16 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #e65eb5 rgba(255, 237, 248, .5);
+    scrollbar-color: #01ffff rgba(55, 71, 178, 0.5);
 }
 .scrapbook-tab-left {
-    border: 2px dotted #f17bc2;
-    border-radius: 8px 20px 9px 17px;
-    background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,216,239,.68));
+    border: 2px dotted #000000;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.75), rgba(0, 255, 68, 0.68));
     box-shadow: 4px 5px 0 rgba(71, 26, 67, .58), 0 0 12px rgba(255, 0, 168, .12);
     transform: rotate(-.45deg) translateY(3px);
 }
 .scrapbook-tab-right {
     border: 2px dashed #9eeaf0;
-    border-radius: 19px 8px 17px 9px;
     background: linear-gradient(155deg, rgba(255,255,255,.76), rgba(219,250,255,.64));
     box-shadow: -3px 5px 0 rgba(49, 29, 75, .58), 0 0 12px rgba(0, 210, 255, .14);
     transform: rotate(.55deg) translateY(-2px);
@@ -159,7 +172,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 .scrapbook-tab::-webkit-scrollbar-thumb {
     border: 1px solid white;
     border-radius: 20px;
-    background: linear-gradient(#ff8bc9, #b58aff 55%, #55e9f1);
+    background: linear-gradient(#8bffe8, #b58aff 55%, #55e9f1);
 }
 
 /* Loose paper scraps instead of a grid of identical UI cards. */
@@ -204,10 +217,10 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     display: inline-block;
     margin: 0 0 6px;
     padding: 3px 6px;
-    border: 1px solid rgba(255, 0, 168, .4);
+    border: 1px solid rgba(0, 0, 0, 0.4);
     border-radius: 3px 9px 3px 7px;
-    color: #a22d80;
-    background: #fff0f8;
+    color: #ffffff;
+    background: #00ff6a;
     font: 700 8px/1.3 "Courier New", monospace;
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -215,9 +228,9 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 }
 .scrapbook-tab-card h2 {
     margin: 2px 0 7px;
-    color: var(--y2k-purple);
+    color: white;
     font: 700 clamp(17px, 1.5vw, 21px)/1.05 monospace;
-    text-shadow: 1px 1px 0 white, 2px 2px 0 rgba(255, 126, 198, .5);
+    text-shadow: 1px 1px 0 rgb(0, 0, 0), 2px 2px 0 rgba(0, 255, 30, 0.5);
 }
 .scrapbook-tab-card h3 {
     margin: 10px 0 5px;
@@ -237,11 +250,11 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     width: 34px;
     height: 34px;
     margin: -2px -1px 0 3px;
-    border: 2px dotted #ff4cb4;
+    border: 2px dotted #bbff00;
     border-radius: 44% 56% 48% 52%;
-    color: #f32aa4;
-    background: radial-gradient(circle at 30% 25%, white, #ffd1eb 68%, #ff8aca);
-    box-shadow: 2px 3px 0 rgba(80, 25, 73, .35), 0 0 10px rgba(255, 0, 168, .28);
+    color: #e7ff97;
+    background: radial-gradient(circle at 30% 25%, white, #47ff7b 68%, #51ff07);
+    box-shadow: 2px 3px 0 rgba(80, 25, 73, .35), 0 0 10px rgba(59, 121, 131, 0.28);
     font-size: 20px;
     transform: rotate(-12deg);
 }
@@ -262,10 +275,10 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     min-height: 29px;
     padding: 5px 6px;
     border: 1px solid #ef9dce;
-    border-left: 4px solid #ff69b9;
+    border-left: 4px solid #56b0f9;
     border-radius: 2px 9px 4px 7px;
-    color: #58224f;
-    background: linear-gradient(100deg, #fff 0%, #ffeaf5 65%, #f5eaff 100%);
+    color: #000000;
+    background: linear-gradient(100deg, #00ffff 0%, #00ff37 65%, #70e2ff 100%);
     box-shadow: 2px 2px 0 rgba(83, 34, 77, .22);
     cursor: pointer;
     text-align: left;
@@ -286,18 +299,16 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     place-items: center;
     width: 21px;
     height: 21px;
-    border-radius: 50%;
     color: white;
-    background: linear-gradient(145deg, #ff5db5, #a852c7);
+    background: linear-gradient(145deg, #000000, #bc02ff);
     box-shadow: 1px 2px 0 rgba(60, 18, 64, .3);
     font: 700 9px "Courier New", monospace;
 }
 .index-caption { overflow: hidden; font: 10px monospace; text-overflow: ellipsis; white-space: nowrap; }
 .index-arrow { color: #af3a94; font-size: 12px; }
-.tab-empty { padding: 8px; border: 1px dashed #e7a1cb; color: #815474; background: rgba(255,255,255,.55); }
+.tab-empty { padding: 8px; border: 1px dashed #bba1e7; color: #815474; background: rgba(255,255,255,.55); }
 .loose-note { padding: 10px 12px; }
-.note-pink { background: rgba(255, 221, 240, .62); transform: rotate(1.1deg); }
-.note-blue { background: rgba(221, 249, 255, .7); transform: rotate(-1deg); }
+.note-white { background: #ffffffb3; transform: rotate(-1deg); }
 .note-sparkle { float: right; color: #eb51b2; font-size: 22px; text-shadow: 0 0 8px white; }
 
 /* The centre is a flexible column; the book stage gets only the space left
@@ -311,7 +322,6 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     height: 100%;
     padding: 7px clamp(7px, 1vw, 13px) 3px;
     overflow: hidden;
-    background: rgba(255, 250, 253, .4);
 }
 .book-panel-sticker {
     position: absolute;
@@ -334,9 +344,9 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 .book-panel-heading .tab-kicker { margin-bottom: 3px; }
 .book-panel-heading h1 {
     margin: 0;
-    color: #64165b;
-    font: 700 clamp(19px, 2.2vw, 29px)/1.12 "Comic Sans MS", "Trebuchet MS", cursive;
-    text-shadow: 1px 1px white, 2px 2px #ff8ac8, 4px 4px 0 rgba(114, 44, 129, .12);
+    color: #00127a;
+    font: 700 clamp(19px, 2.2vw, 29px)/1.12 monospace, cursive;
+    text-shadow: 1px 1px white, 2px 2px #01f231, 4px 4px 0 rgba(31, 95, 95, 0.12);
 }
 .book-subtitle { margin: 3px 0 0; color: #94638a; font: italic 11px Georgia, serif; }
 .book-photo-count {
@@ -418,11 +428,13 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     max-width: 100%;
     aspect-ratio: 1.58 / 1;
     padding: clamp(7px, .9vw, 12px);
-    border: 4px ridge #f28fc7;
-    border-radius: 9px 16px 8px 13px;
-    background:
+    border: 2px ridged;
+    background-size: cover;
+    background-image: url("../img/bg/scrapbook/wood-doom.png");
+    /*background:
         radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.96), rgba(255,218,240,.84) 72%),
         repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 3px, rgba(198,127,183,.08) 3px 6px);
+    */
     box-shadow:
         4px 5px 0 rgba(50, 21, 49, .62),
         0 0 0 3px rgba(255,255,255,.8),
@@ -431,7 +443,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
         inset 0 0 15px rgba(121, 47, 102, .14);
 }
 .book-stage::before,
-.book-stage::after { position: absolute; z-index: 4; pointer-events: none; color: #fc39ae; text-shadow: 0 0 7px #fff, 0 0 11px #ff8acb; }
+.book-stage::after { position: absolute; z-index: 4; pointer-events: none; color: #c800ff; text-shadow: 0 0 7px #ffb3fa, 0 0 11px #7700ff; }
 .book-stage::before { content: "✧"; top: -15px; left: 12%; font-size: 23px; transform: rotate(-16deg); }
 .book-stage::after { content: "★"; right: 8%; bottom: -13px; color: #a66af1; font-size: 20px; transform: rotate(13deg); }
 #scrapbook-book.c-flipbook { width: 100%; height: 100%; margin: 0 auto; }
@@ -487,7 +499,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 .scrapbook-photo-page:nth-child(even) .photo-mount { transform: rotate(.7deg); }
 .photo-mount img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .photo-caption { width: 100%; overflow: hidden; color: #795c75; font: italic clamp(9px, 1vw, 12px)/1.25 monospace; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
-.page-tape { position: absolute; z-index: 2; top: 6px; left: 50%; width: 43px; height: 12px; background: rgba(255, 151, 207, .52); box-shadow: 0 1px 2px rgba(70, 40, 60, .12); transform: translateX(-50%) rotate(-4deg); }
+.page-tape { position: absolute; z-index: 2; top: 6px; left: 50%; width: 43px; height: 12px; background: rgba(0, 255, 42, 0.52); box-shadow: 0 1px 2px rgba(70, 40, 60, .12); transform: translateX(-50%) rotate(-4deg); }
 .page-number { position: absolute; right: 10px; bottom: 6px; color: #b58ba5; font: 8px "Courier New", monospace; }
 .page-doodle { position: absolute; bottom: 5px; left: 10px; color: #ef93c4; font-size: 12px; }
 .page-side-doodle { position: absolute; top: 13px; right: 10px; color: #ae72cf; font-size: 13px; transform: rotate(13deg); }
@@ -497,23 +509,26 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
     display: grid;
     place-items: center;
     padding: clamp(10px, 1.7vw, 20px);
-    background:
+    background-size: cover;
+    background-image: url("../img/bg/scrapbook/book-cover.png") !important;
+    /*background:
         radial-gradient(ellipse at 25% 15%, rgba(255,255,255,.95), transparent 34%),
         radial-gradient(ellipse at 90% 85%, rgba(0,245,255,.28), transparent 40%),
         repeating-linear-gradient(125deg, rgba(255,255,255,.13) 0 5px, transparent 5px 12px),
         linear-gradient(145deg, #ffb5dc 0%, #e48add 43%, #a48be8 78%, #74e8ef 100%) !important;
+    */
     text-align: center;
 }
 .cover-inner { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 10px; border: 2px dashed rgba(255,255,255,.9); outline: 1px solid rgba(92, 29, 94, .45); outline-offset: 4px; color: #64165b; text-shadow: 1px 1px 0 rgba(255,255,255,.65); }
 .cover-small-title { padding: 4px 8px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.3); font: 8px "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
 .cover-heart { margin: 7px 0 2px; color: #fff; font-size: clamp(21px, 2.6vw, 34px); text-shadow: 0 0 9px #ff00a8; }
-.cover-title { color: #fff; font: 700 clamp(24px, 3.5vw, 42px)/.98 "Comic Sans MS", "Trebuchet MS", cursive; text-shadow: 2px 2px 0 #a33391, 4px 5px 0 rgba(69, 29, 86, .35), 0 0 13px #fff; }
+.cover-title { color: #fff; font: 700 clamp(24px, 3.5vw, 42px)/.98 monospace, cursive; text-shadow: 2px 2px 0 #a33391, 4px 5px 0 rgba(69, 29, 86, .35), 0 0 13px #fff; }
 .cover-subtitle { margin-top: 10px; color: #67265f; font: italic clamp(8px, .9vw, 11px) Georgia, serif; }
 .cover-bottom-mark { margin-top: 15px; color: white; font-size: 16px; letter-spacing: .2em; text-shadow: 0 0 8px #ff00a8; }
 .cover-sticker { position: absolute; right: 4px; bottom: 5px; display: grid; place-items: center; width: 43px; height: 43px; border: 2px solid white; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #ff54b6, #8b5add); box-shadow: 2px 3px 0 rgba(60, 20, 65, .35); font: 700 8px/1.1 "Courier New", monospace; transform: rotate(12deg); }
 .scrapbook-back-cover { display: grid; place-items: center; background: linear-gradient(145deg, #f7b8df, #c99be9 55%, #8feaf1) !important; text-align: center; }
 .back-cover-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #762768; font-size: clamp(20px, 2.8vw, 32px); text-shadow: 1px 1px white; }
-.back-cover-inner p { margin: 0; font: clamp(21px, 2.8vw, 31px)/1.2 "Comic Sans MS", "Trebuchet MS", cursive; }
+.back-cover-inner p { margin: 0; font: clamp(21px, 2.8vw, 31px)/1.2 monospace, cursive; }
 .back-cover-inner small { font: italic .48em Georgia, serif; }
 .book-status { flex: 0 0 auto; min-height: 14px; margin: 5px 0 0; color: #986e91; font: 9px "Courier New", monospace; text-align: center; }
 
@@ -532,7 +547,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 .archive-copy { font-style: italic; }
 .tab-divider { border: 0; border-top: 1px dashed #e5a0c8; margin: 10px 0; }
 .folder-path { margin: 2px 0 4px; }
-.handwritten-note { color: #79386b !important; font: italic 12px/1.7 "Comic Sans MS", "Trebuchet MS", cursive !important; transform: rotate(-.8deg); }
+.handwritten-note { color: #79386b !important; font: italic 12px/1.7 monospace, cursive !important; transform: rotate(-.8deg); }
 .note-heart { display: block; color: #f15bad; font-size: 18px; text-align: right; text-shadow: 0 0 8px #ffaddc; }
 .scrapbook-tab-card kbd { display: inline-block; min-width: 20px; padding: 2px 5px; border: 1px outset #e9a2ca; border-radius: 4px; color: #642c5b; background: linear-gradient(#fff, #ffd9ed); box-shadow: 0 1px 0 #d9b3ca; font: 10px "Courier New", monospace; text-align: center; }
 
@@ -551,20 +566,7 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 }
 
 @media (max-width: 640px) {
-    .page-container.flipbook-page-container { width: calc(100% - 14px); }
-    .main-content.flipbook-main-content { padding-top: 1px; }
-    .flipbook-window { margin-top: 5px; padding: 9px; border-width: 4px; border-radius: 17px 6px 15px 8px; }
-    .flipbook-window-heading { gap: 7px; margin-bottom: 10px; padding: 5px 10px; font-size: 8px; letter-spacing: .07em; }
-    .flipbook-layout { display: flex; flex-direction: column; gap: 9px; }
-    .scrapbook-book-panel { order: 0; min-height: 0; padding: 10px 5px 3px; overflow: visible; }
-    .book-panel-heading { gap: 5px; margin-bottom: 8px; }
-    .book-panel-heading h1 { font-size: clamp(16px, 5vw, 22px); }
-    .book-photo-count { flex-basis: 42px; width: 42px; height: 42px; }
-    .book-toolbar { align-items: center; }
-    .book-toolbar-note { font-size: 9px; }
-    .book-button { min-height: 28px; padding: 5px 8px; font-size: 9px; }
-    .book-stage-wrap { min-height: 0; padding: 7px 0; }
-    .book-stage { width: 100%; height: auto; aspect-ratio: 1.48 / 1; padding: 6px; }
+
     #scrapbook-book.c-flipbook { width: 100%; height: 100%; }
     .scrapbook-tab { height: auto; max-height: 190px; min-height: 0; padding: 7px 6px 9px; transform: none; }
     .scrapbook-tab-left { order: 1; }
@@ -595,4 +597,74 @@ body.scrapbook-body { min-height: 100%; margin: 0; overflow-x: hidden; }
 /* Centre the single back cover. */
 #scrapbook-book.c-flipbook.at-rear-cover {
     left: 25%;
+}
+
+
+/* =========================================================
+   SCRAPBOOK PAGE DIMENSION FIX
+   Equal-sized front cover, photo pages and back cover.
+   ========================================================= */
+
+/* 1. FORCE EVERY PHYSICAL PAGE TO MATCH THE BOOK HEIGHT */
+
+#scrapbook-book > .c-flipbook__page {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+/* Ensure the custom content fills its respective page */
+
+#scrapbook-book .scrapbook-page-inner,
+#scrapbook-book .cover-inner,
+#scrapbook-book .back-cover-inner {
+    box-sizing: border-box;
+}
+
+
+/* 2. RESPONSIVE BOOK STAGE
+   Let width determine height, retaining the 1.58:1 ratio.
+   Maximum dimensions approximately match the previous
+   390px stage-height limit.
+*/
+
+@media (max-width: 1050px) {
+
+    .book-stage {
+        width: min(100%, 615px, 76vw);
+        height: auto;
+        max-width: 100%;
+        aspect-ratio: 1.58 / 1;
+    }
+
+}
+
+
+/* 3. MOBILE GRID CORRECTION
+   The book must occupy the full available column after
+   the left sidebar is hidden.
+*/
+
+@media (max-width: 687px) {
+
+    .flipbook-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-width: 0;
+    }
+
+    .scrapbook-tab.scrapbook-tab-left {
+        display: none;
+    }
+
+    .scrapbook-book-panel {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
 }
